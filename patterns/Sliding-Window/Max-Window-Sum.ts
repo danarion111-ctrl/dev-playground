@@ -18,4 +18,4 @@ function maxWindowSum(nums:number[] , k:number) {
 }
 
 console.log(maxWindowSum([4, 2, 7, 1, 8, 3], 3)
-)
+)   
