@@ -1,3 +1,7 @@
+// Elevator Saga — Level 1
+// Strategy: sequentially visit floors 0, 1 and 2.
+// Result: transported 15 passengers within 60 seconds.
+
 ({
     init: function(elevators, floors) {
         var elevator = elevators[0];
