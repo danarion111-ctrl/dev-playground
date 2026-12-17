@@ -4,31 +4,26 @@ My personal development workspace dedicated to continuous learning, hands-on pra
 
 ## 🚀 What I'm Working On
 
-### 🧠 JavaScript & Algorithmic Thinking
+### ⚙️ Node.js & Backend Development
 
-Currently strengthening my problem-solving skills through algorithmic exercises, learning common problem-solving patterns, and revisiting core JavaScript concepts.
-
-My focus is on developing strong analytical thinking, improving my ability to solve problems independently, and gradually progressing through **LeetCode** challenges.
+This is where all my energy goes right now. Node.js has pulled me in completely — I'm learning it every day and honestly feel like I could code in it eight days a week. My plan is to spend the next couple of months really solidifying my Node.js skills, then build a few small projects to put what I've learned into practice.
 
 ### 📱 React Native
 
-Learning and practicing **React Native**, exploring mobile development concepts, and gradually building the skills required to develop real-world applications.
+The next step after Node.js. Once I've built a solid foundation in Node.js and shipped a couple of mini-projects, I'll switch focus to React Native and mobile development.
 
-### ⚙️ Node.js & Backend Development
+### 🧠 JavaScript & Algorithmic Thinking
 
-Exploring **Node.js** as the backend foundation for my future applications, with the goal of eventually combining it with React Native to become a **Full-Stack Mobile Developer**.
+I occasionally work through LeetCode and algorithmic exercises — it's a way to keep my problem-solving skills sharp while most of my time goes into Node.js.
 
 ## 📅 My Learning Schedule
 
-Balancing programming with school responsibilities can be challenging, so I've adjusted my learning routine to make consistent progress without overwhelming myself.
+Balancing programming with school responsibilities is a challenge, so I keep my learning routine flexible.
 
-- **Weekdays:** Due to limited free time, I primarily focus on shorter learning sessions — studying algorithmic patterns, solving LeetCode problems, practicing JavaScript, and working on smaller programming exercises.
-- **Weekends:** I dedicate more time to focused learning sessions, studying either **React Native** or **Node.js**, working through lessons, and practicing the concepts I've learned.
-
-This approach allows me to keep improving my problem-solving skills during the week while making meaningful progress in application development on weekends.
+Node.js comes first — I reach for it whenever I have free time, whether that's a short session on a weekday or a longer one on the weekend. On the side, I occasionally work through LeetCode problems to keep my algorithmic thinking sharp.
 
 ## 🎯 My Goal
 
-My long-term ambition is to become an independent **Full-Stack Mobile Developer**, capable of building complete mobile applications from the ground up — developing user interfaces with React Native, implementing application logic, and creating backend services and APIs with Node.js.
+To become an independent Full-Stack Mobile Developer, capable of building complete mobile applications from the ground up — developing user interfaces with React Native, implementing application logic, and creating backend services and APIs with Node.js.
 
-This repository documents my progress along the way, one challenge, experiment, lesson, and project at a time.
+This repository documents my progress along the way — one challenge, experiment, lesson, and project at a time.
