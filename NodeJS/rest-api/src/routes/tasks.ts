@@ -9,6 +9,8 @@ const server =  http.createServer(async (req,res)=> {
     const url = new URL(req.url ?? '/tasks' , 'http://localhost');
     const method = req.method
     const pathname = url.pathname;
+    const parts = pathname.split('/')
+    const taskId = Number(parts[2]);
 
     function sendMessage(res:ServerResponse , statusCode:number , message:string|object ,extraHeaders?:OutgoingHttpHeaders ):void  {
         res.writeHead(statusCode ,{'Content-Type':'application/json; charset=utf-8' ,
@@ -30,8 +32,8 @@ const server =  http.createServer(async (req,res)=> {
             try{
                 const data = JSON.parse(body);
 
-                if(!data.title || typeof data.title !== 'string'){
-                    sendMessage(res , 400 , {message:'Title is required'})
+                if(typeof data.title !== 'string' || !data.title ) {
+                    sendMessage(res , 400 , {message:'Title must be a non-empty string'})
                     return;
                 }
                     const newTask = {
@@ -53,23 +55,58 @@ const server =  http.createServer(async (req,res)=> {
         return;
     }
 
-    const parts = pathname.split('/')
     if(parts[1] === 'tasks' && parts[2] && parts.length === 3){
-        if(method !== 'GET'){
-            sendMessage(res,405, {message:'Method Not Allowed'} , {Allow: 'GET'})
-            return;
-        }
-        const taskId = Number(parts[2]);
-        const task = tasks.find(t=>t.id === taskId);
+        if(method === 'GET'){
+            const task = tasks.find(t=>t.id === taskId);
 
-        if(!task){
-            sendMessage(res , 404 , {message:'404 Task is Not Found'})
+            if(!task){
+                sendMessage(res , 404 , {message:'404 Task is Not Found'})
+                return;
+            }
+            sendMessage(res , 200 , task)
             return;
         }
-        sendMessage(res , 200 , task)
+            if(method === 'PATCH'){
+                const task = tasks.find(t=>t.id === taskId);
+
+                if(!task){
+                    sendMessage(res , 404 , {message:'404 Task is Not Found'})
+                    return;
+                }
+                let body = ''
+                for await (const chunk of req){
+                    body += chunk;
+                }
+                try{
+                    const data = JSON.parse(body);
+                    if(data.title !== undefined) {
+                        if (typeof data.title !== 'string' || !data.title.trim()) {
+                            sendMessage(res, 400, {message: 'Title must be a non-empty string'})
+                            return;
+                        }
+                        task.title = data.title;
+                    }
+                    if(data.completed !== undefined){
+                        if(typeof  data.completed !== 'boolean'){
+                            sendMessage(res , 400 , {message:'Completed must be a boolean '})
+                            return;
+                        }
+                        task.completed = data.completed;
+                    }
+                    if(data.title === undefined && data.completed === undefined){
+                        sendMessage(res ,400 ,{message:'At least one field (title or completed) required'})
+                        return
+                    }
+                    sendMessage(res , 200 , task);
+                    return
+                }catch {
+                    sendMessage(res , 400 , {message:'Invalid JSON'})
+                    return;
+                }
+            }
+        sendMessage(res,405, {message:'Method Not Allowed'} , {Allow: 'GET , PATCH'})
         return;
     }
-
     sendMessage(res , 404 , {message:'404 Not Found'})
 
 })
