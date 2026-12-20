@@ -1,29 +1,27 @@
 export {}
 
+
+const romanValues : Record<string, number>= {
+    I: 1,
+    V: 5,
+    X: 10,
+    L: 50,
+    C: 100,
+    D: 500,
+    M: 1000,
+};
+
 function RomanToInteger(s:string) {
-    const romanValues : Record<string, number>= {
-        I: 1,
-        V: 5,
-        X: 10,
-        L: 50,
-        C: 100,
-        D: 500,
-        M: 1000,
-    };
-    let result = 0
-    const value = s.split('');
+    let total = 0
 
-for (let i = 0; i < value.length; i++) {
+for (let i = 0; i < s.length; i++) {
 
-    const current = romanValues[value[i]]
-    const next = romanValues[value[i + 1]];
+    const current = romanValues[s[i]]
+    const next = romanValues[s[i + 1]];
 
-if(current < next) {
-    result -=  current;
-}else {
-    result += current;
+    total += current < next ? -current : current;
 }
+return total
 }
-return result;}
 
 console.log(RomanToInteger('MCMXCIV') )
