@@ -26,10 +26,10 @@ const tasks: Task[] = [
 
 const router = Router();
 
-router.get('/tasks' , (req:Request, res:Response) => {
+router.get('/' , (req:Request, res:Response) => {
     res.json(tasks);
 })
-router.get('/tasks/:id' , (req:Request, res:Response) => {
+router.get('/:id' , (req:Request, res:Response) => {
     const id = Number(req.params.id);
 
     if(!Number.isInteger(id)){

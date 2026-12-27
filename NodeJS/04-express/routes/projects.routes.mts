@@ -26,10 +26,10 @@ const projects: Project[] = [
 
 const router = Router();
 
-router.get('/projects' , (_req:Request, res:Response) => {
+router.get('/' , (_req:Request, res:Response) => {
     res.json(projects);
 })
-router.get('/projects/:projectId' , (req:Request, res:Response) => {
+router.get('/:projectId' , (req:Request, res:Response) => {
     const id = Number(req.params.projectId);
     if(!Number.isInteger(id)){
         return res.status(400).json({
