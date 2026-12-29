@@ -1,6 +1,7 @@
 import projectsRoutes from "./routes/projects.routes.mjs";
 import tasksRoutes from "./routes/tasks.routes.mjs";
-import { apiRouter } from "./routes/api.routes.mjs";
+import {apiRouter} from "./src/routes/api.routes.mjs";
+import {requestLogger} from "./src/middleware/requestLogger";
 import express from "express";
 import type{Request , Response , NextFunction} from "express";
 
@@ -15,6 +16,7 @@ app.use((req:Request, res:Response , next:NextFunction) => {
     next()
 })
 
+app.use(requestLogger)
 app.use('/api', apiRouter);
 app.use("/projects", projectsRoutes);
 app.use("/tasks", tasksRoutes);
