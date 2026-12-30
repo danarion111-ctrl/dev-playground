@@ -5,7 +5,7 @@ export const checkPlatform:RequestHandler = (req:Request, res:Response ,next:Nex
     const platform = req.get('x-app-platform');
 
     if(!platform){
-        res.status(404).json({
+        res.status(400).json({
             message:'Platform header is required'
         })
         return;
