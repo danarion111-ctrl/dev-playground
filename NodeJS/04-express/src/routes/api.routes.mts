@@ -17,5 +17,9 @@ apiRouter.get('/profile', (_req:Request, res:Response) => {
     res.status(200).json({ message: "Access granted" });
 })
 
+apiRouter.post('/echo', (req:Request, res:Response) => {
+    res.status(200).json({ received: req.body });
+})
+
 
 

@@ -18,6 +18,11 @@ app.use((req:Request, res:Response , next:NextFunction) => {
 })
 
 app.use(requestLogger)
+
+app.use(express.json())
+app.use(express.urlencoded({ extended: true }))
+app.use(express.static("public"))
+
 app.use('/admin', adminRouter)
 app.use('/api', apiRouter);
 app.use("/projects", projectsRoutes);
