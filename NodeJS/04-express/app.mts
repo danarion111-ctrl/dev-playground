@@ -3,6 +3,7 @@ import tasksRoutes from "./routes/tasks.routes.mjs";
 import {apiRouter} from "./src/routes/api.routes.mjs";
 import {requestLogger} from "./src/middleware/requestLogger.js";
 import {adminRouter} from "./src/routes/admin.routes.mjs";
+import {attachRequestTime} from "./src/middleware/attachRequestTime";
 import express from "express";
 import type{Request , Response , NextFunction} from "express";
 
@@ -17,6 +18,7 @@ app.use((req:Request, res:Response , next:NextFunction) => {
     next()
 })
 
+app.use(attachRequestTime)
 app.use(requestLogger)
 
 app.use(express.json())
