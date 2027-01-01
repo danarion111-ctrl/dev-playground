@@ -8,3 +8,14 @@ if (!token) {
 }
 
 const bot = new Bot(token)
+
+bot.start({
+    onStart: botInfo => {
+        console.log(`Bot @${botInfo.username} is running...`)
+    },
+}).catch(error => {
+    console.error("Bot failed to start:", error)
+})
+
+process.once('SIGINT', () => bot.stop())
+process.once('SIGTERM', () => bot.stop())
