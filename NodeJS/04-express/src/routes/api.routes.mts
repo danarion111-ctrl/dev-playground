@@ -25,5 +25,25 @@ apiRouter.get('/fail' , (_req:Request, _res:Response ,next:NextFunction) => {
     next(new Error("Test error"));
 })
 
+apiRouter.get('/reports/:id' , (req:Request, res:Response , next:NextFunction) => {
+    if(req.params.id === '0'){
+        return next('route')
+    }
+    next();
+},
+    (req:Request, res:Response)=> {
+    res.json({
+        message:'Regular report',
+        id:req.params.id}
+    );
+    }
+)
+
+apiRouter.get('/reports/:id' , (_req:Request, res:Response) => {
+    res.json({
+        message:'Special report'
+    })
+})
+
 
 
