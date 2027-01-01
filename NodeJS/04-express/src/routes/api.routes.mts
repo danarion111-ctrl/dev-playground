@@ -1,4 +1,4 @@
-import express, {type Request , type Response} from "express";
+import express, {type Request , type Response , NextFunction} from "express";
 import {checkPlatform} from "../middleware/checkPlatform";
 import {requireApiKey} from "../middleware/requireApiKey.mjs";
 export const apiRouter = express.Router();
@@ -19,6 +19,10 @@ apiRouter.get('/profile', (_req:Request, res:Response) => {
 
 apiRouter.post('/echo', (req:Request, res:Response) => {
     res.status(200).json({ received: req.body });
+})
+
+apiRouter.get('/fail' , (_req:Request, _res:Response ,next:NextFunction) => {
+    next(new Error("Test error"));
 })
 
 

@@ -4,6 +4,7 @@ import {apiRouter} from "./src/routes/api.routes.mjs";
 import {requestLogger} from "./src/middleware/requestLogger.js";
 import {adminRouter} from "./src/routes/admin.routes.mjs";
 import {attachRequestTime} from "./src/middleware/attachRequestTime";
+import {errorHandler} from "./src/middleware/errorHandler.mjs";
 import express from "express";
 import type{Request , Response , NextFunction} from "express";
 
@@ -29,5 +30,7 @@ app.use('/admin', adminRouter)
 app.use('/api', apiRouter);
 app.use("/projects", projectsRoutes);
 app.use("/tasks", tasksRoutes);
+
+app.use(errorHandler)
 
 export default app;
